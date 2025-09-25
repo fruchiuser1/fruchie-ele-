@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruchizar o Fruchi?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Bungee', sans-serif;
+      background: linear-gradient(to bottom right, #1e1e1e, #3a3a3a);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    #text {
+      font-size: 3em;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 0 20px #000;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      z-index: 10;
+      position: relative;
+    }
+
+    #text:active {
+      transform: scale(0.98);
+    }
+
+    #counter {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.2em;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+      display: none;
+      z-index: 2;
+    }
+
+    #credit {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-size: 0.9em;
+      color: #aaa;
+      z-index: 2;
+    }
+
+    #easteregg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2em;
+      background: rgba(255, 0, 0, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #ff0000;
+      display: none;
+      text-align: center;
+      color: #fff;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .flash {
+      animation: flash 0.2s;
+    }
+
+    .scare {
+      animation: scareFlash 0.3s;
+    }
+
+    @keyframes flash {
+      0% { background-color: #fff; }
+      100% { background-color: inherit; }
+    }
+
+    @keyframes scareFlash {
+      0% { background-color: red; }
+      100% { background-color: inherit; }
+    }
+
+    .arrow {
+      position: absolute;
+      font-size: 5em;
+      color: #ff0;
+      animation: pulse 1.5s infinite;
+      user-select: none;
+      z-index: 5;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .arrow-top    { top: 10%; left: 50%; transform: translateX(-50%) rotate(180deg); content: "⬇️"; }
+    .arrow-bottom { bottom: 10%; left: 50%; transform: translateX(-50%) rotate(0deg); content: "⬆️"; }
+    .arrow-left   { left: 10%; top: 50%; transform: translateY(-50%) rotate(90deg); content: "➡️"; }
+    .arrow-right  { right: 10%; top: 50%; transform: translateY(-50%) rotate(-90deg); content: "⬅️"; }
+
+    .arrow::before {
+      content: attr(data-arrow);
+    }
+
+    .arrow-label {
+      position: absolute;
+      font-size: 1.5em;
+      color: #ff0;
+      z-index: 5;
+      user-select: none;
+      animation: pulse 2s infinite;
+    }
+
+    .label-top    { top: 5%; left: 50%; transform: translateX(-50%); }
+    .label-bottom { bottom: 5%; left: 50%; transform: translateX(-50%); }
+    .label-left   { left: 5%; top: 50%; transform: translateY(-50%); }
+    .label-right  { right: 5%; top: 50%; transform: translateY(-50%); }
+  </style>
+</head>
+<body>
+  <div id="text" onclick="handleClick()">fruchizar o fruchi?</div>
+  <div id="counter">Cliques: 0</div>
+  <div id="easteregg"></div>
+  <div id="credit">feito por: fruchifera</div>
+
+  <!-- Setas realistas -->
+  <div class="arrow arrow-top" data-arrow="⬇️"></div>
+  <div class="arrow arrow-bottom" data-arrow="⬆️"></div>
+  <div class="arrow arrow-left" data-arrow="➡️"></div>
+  <div class="arrow arrow-right" data-arrow="⬅️"></div>
+
+  <!-- Textos de clique aqui -->
+  <div class="arrow-label label-top">CLIQUE AQUI</div>
+  <div class="arrow-label label-bottom">CLIQUE AQUI</div>
+  <div class="arrow-label label-left">CLIQUE AQUI</div>
+  <div class="arrow-label label-right">CLIQUE AQUI</div>
+
+  <script>
+    let clicks = 0;
+
+    const easterEggs = [
+      "👁️ Fruchi está te observando...",
+      "💀 Você clicou no código proibido!",
+      "🩸 Fruchi está atrás de você...",
+      "🔪 Não era pra clicar tanto...",
+      "👻 Você acordou o Fruchi.",
+      "🕷️ Fruchi está no teto.",
+      "🧠 Fruchi entrou na sua mente.",
+      "📵 Fruchi desligou sua conexão.",
+      "🫣 Fruchi está no seu reflexo.",
+      "🕯️ Você invocou o Fruchiverso."
+    ];
+
+    function handleClick() {
+      clicks++;
+
+      document.body.classList.add('flash');
+      setTimeout(() => {
+        document.body.classList.remove('flash');
+      }, 200);
+
+      const counter = document.getElementById('counter');
+      counter.style.display = 'block';
+      counter.textContent = `Cliques: ${clicks}`;
+
+      if (Math.random() < 0.05) {
+        const egg = easterEggs[Math.floor(Math.random() * easterEggs.length)];
+        const eggBox = document.getElementById('easteregg');
+        eggBox.textContent = egg;
+        eggBox.style.display = 'block';
+        document.body.classList.add('scare');
+
+        setTimeout(() => {
+          eggBox.style.display = 'none';
+          document.body.classList.remove('scare');
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
